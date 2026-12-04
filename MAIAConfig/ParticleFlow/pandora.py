@@ -72,7 +72,12 @@ def pandoraPFA_cfg(the_args=None):
         MinMomentumForTrackHitChecks = 0,
         MinTrackECalDistanceFromIp = 0,
         MinTrackHits = 0,
-        MuonBarrelBField = 0.0001,
+        # Pandora's LCBFieldPlugin returns MuonBarrelBField at every radius beyond the coil mid-point
+        # (1678 mm in MAIA_v0), which in MAIA holds the barrel ECAL and HCAL, not only the yoke. The
+        # MAIA_v0 field (k4geo Field_Solenoid_Analytic_5T.xml) is the -0.936941 T return field there, up
+        # to the HCAL outer radius, and MuonReconstruction extrapolates tracks from the calorimeter to the
+        # muon system with it. The muon endcap is beyond the field's zmax, where it is 0.
+        MuonBarrelBField = -0.936941,
         MuonEndCapBField = 0.0001,
         MuonHitEnergy = 0.5,
         MuonToMipCalibration = 19607.8,

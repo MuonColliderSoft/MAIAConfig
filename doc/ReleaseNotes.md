@@ -106,6 +106,22 @@ reorganised to follow, as closely as possible, the layout of
   without `k4run -n` processes every event in the input file instead of the
   first 10. `-n` continues to override it.
 
+### Pandora settings for the MAIA geometry
+
+Three Pandora settings were CLIC's, where the coil sits between the HCAL and the yoke; in MAIA the
+solenoid is in front of the ECAL and the yoke barrel has 4 layers.
+
+- `MuonBarrelBField` is -0.936941 T (was 0.0001), the MAIA_v0 return field. Pandora uses it beyond the
+  coil mid-point radius, where the MAIA barrel calorimeters are, and `MuonReconstruction` extrapolates
+  tracks to the muon system with it.
+- `MuonReconstruction` requires 3 occupied layers and a layer span of 3 (was 5 and 5): with 4 yoke
+  barrel layers, no barrel muon-system cluster could qualify.
+- `MuonClusterAssociation` no longer adds the 10 GeV coil energy-loss correction
+  (`ShouldEstimateEnergyLostInCoil` false): MAIA has no coil between the HCAL and the yoke.
+
+The barrel track association in `MuonReconstruction` also needs
+[LCContent#53](https://github.com/PandoraPFAOrg/LCContent/pull/53), not yet in a release.
+
 ### MAIA-specific cleanups
 
 - Removed the `DetectorSchema` branching: the CKF tracking now always uses the
