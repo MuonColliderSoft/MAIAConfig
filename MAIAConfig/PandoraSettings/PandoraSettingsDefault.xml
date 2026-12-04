@@ -47,8 +47,10 @@
             <MaxLayersToTrackLikeHit>0</MaxLayersToTrackLikeHit>
             <TrackPathWidth>0</TrackPathWidth>
         </algorithm>
-        <MinClusterOccupiedLayers>5</MinClusterOccupiedLayers>
-        <MinClusterLayerSpan>5</MinClusterLayerSpan>
+        <!-- The MAIA_v0 yoke barrel has 4 sensitive layers (YokeBarrel_layers), so a barrel muon-system
+             cluster can never occupy or span 5. -->
+        <MinClusterOccupiedLayers>3</MinClusterOccupiedLayers>
+        <MinClusterLayerSpan>3</MinClusterLayerSpan>
         <MaxClusterCaloHits>30</MaxClusterCaloHits>
         <!-- Input lists -->
         <InputTrackListName>Tracks</InputTrackListName>
@@ -143,6 +145,11 @@
         <TargetClusterListName>PrimaryClusters</TargetClusterListName>
         <MuonClusterListName>MuonRemovedYokeClusters</MuonClusterListName>
         <MinHitsInMuonCluster>3</MinHitsInMuonCluster>
+        <!-- The correction adds 10 GeV to a cluster that continues into the muon system, for the energy lost
+             in a coil between the HCAL and the yoke, as in CLIC. The MAIA solenoid is in front of the ECAL,
+             and the yoke (R > 4150 mm) is beyond any coil radius, so it would add 10 GeV to every barrel
+             punch-through. -->
+        <ShouldEstimateEnergyLostInCoil>false</ShouldEstimateEnergyLostInCoil>
         <CoilCorrectionMinInnerRadius>3483</CoilCorrectionMinInnerRadius>
     </algorithm>
 
